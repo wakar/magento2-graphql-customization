@@ -1,0 +1,4 @@
+extend interface ProductInterface {
+    warranty_info: String @resolver(class: "LearningGraphql\\ProductGraphQl\\Model\\Resolver\\ProductWarranty")
+    supplier_name: String @resolver(class: "LearningGraphql\\ProductGraphQl\\Model\\Resolver\\ProductSupplier")
+}

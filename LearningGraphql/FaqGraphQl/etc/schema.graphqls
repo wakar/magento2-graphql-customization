@@ -1,0 +1,50 @@
+type Query {
+    faqList(
+        category: String @doc(description: "Filter FAQs by category")
+        id: Int          @doc(description: "Filter FAQ by ID")
+    ): FaqOutput @resolver(class: "LearningGraphql\\FaqGraphQl\\Model\\Resolver\\FaqList")
+               @doc(description: "Returns a list of FAQ items")
+}
+
+type Mutation {
+    createFaq(input: CreateFaqInput!): FaqItem
+        @resolver(class: "LearningGraphql\\FaqGraphQl\\Model\\Resolver\\CreateFaq")
+        @doc(description: "Create a new FAQ entry")
+    updateFaq(id: Int!, input: UpdateFaqInput!): FaqItem
+        @resolver(class: "LearningGraphql\\FaqGraphQl\\Model\\Resolver\\UpdateFaq")
+        @doc(description: "Update an existing FAQ entry")
+    deleteFaq(id: Int!): DeleteFaqOutput
+        @resolver(class: "LearningGraphql\\FaqGraphQl\\Model\\Resolver\\DeleteFaq")
+        @doc(description: "Delete an FAQ entry")
+}
+
+type FaqOutput {
+    items: [FaqItem] @doc(description: "Array of FAQ items")
+    total_count: Int @doc(description: "Total number of FAQs")
+}
+
+type FaqItem {
+    id:       Int    @doc(description: "FAQ unique ID")
+    question: String @doc(description: "The FAQ question")
+    answer:   String @doc(description: "The FAQ answer")
+    category: String @doc(description: "FAQ category name")
+}
+
+type DeleteFaqOutput {
+    success: Boolean @doc(description: "Deletion success flag")
+    message: String @doc(description: "Deletion status message")
+}
+
+input CreateFaqInput {
+    question: String! @doc(description: "FAQ question")
+    answer: String! @doc(description: "FAQ answer")
+    category: String! @doc(description: "FAQ category")
+    is_active: Int @doc(description: "FAQ active status")
+}
+
+input UpdateFaqInput {
+    question: String @doc(description: "FAQ question")
+    answer: String @doc(description: "FAQ answer")
+    category: String @doc(description: "FAQ category")
+    is_active: Int @doc(description: "FAQ active status")
+}
